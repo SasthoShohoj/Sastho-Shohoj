@@ -16,6 +16,7 @@
   <!-- Module Stylesheets -->
   <link rel="stylesheet" href="style.css?v=20261127">
   <link rel="stylesheet" href="module-tabs.css?v=20261127">
+  <link rel="stylesheet" href="medicine-tracker.css?v=20261128">
   <script>
     /* Theme init — must run before first paint */
     (function() {
@@ -53,6 +54,7 @@
       <button class="module-tab" type="button" data-module="records" aria-selected="false">Medical records</button>
       <button class="module-tab" type="button" data-module="healthcare" aria-selected="false">Healthcare</button>
       <button class="module-tab" type="button" data-module="booking" aria-selected="false">Booking module</button>
+      <button class="module-tab" type="button" data-module="medicines" aria-selected="false">Medicine tracker</button>
     </nav>
 
     <div class="module-view active" data-module-view="profile">
@@ -117,9 +119,19 @@
         <button class="button button-primary booking-new-button" id="bookAppointmentModule">＋ Book a new appointment</button>
       </section>
     </div>
+
+    <div class="module-view" data-module-view="medicines">
+      <section class="medicine-tracker-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">PRESCRIPTION SUPPORT</p><h2>Medicine tracker</h2><p class="muted">Review prescription directions and track each dose in a confirmed course.</p></div>
+        </div>
+        <div id="medicineTrackerRoot"></div>
+      </section>
+    </div>
   </main>
 
   <div id="modalRoot" aria-live="polite"></div>
+  <script src="medicine-tracker.js?v=20261128"></script>
   <script src="app.js"></script>
   <script src="../../js/theme.js"></script>
 </body>

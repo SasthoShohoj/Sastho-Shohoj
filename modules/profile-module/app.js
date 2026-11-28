@@ -221,5 +221,11 @@
   document.getElementById("providerLocation").addEventListener("change", event => { selectedProviderLocation = demoLocations[event.target.value] || demoLocations.kuet; renderProviderSearch(); });
   document.addEventListener("keydown", event => { if (event.key === "Escape" && document.querySelector(".modal-backdrop")) { document.getElementById("modalRoot").innerHTML = ""; if (providerFocusTarget) providerFocusTarget.focus(); providerFocusTarget = null; } });
   document.getElementById("avatarInput").addEventListener("change", event => { const file = event.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { profile.avatar = reader.result; saveProfile(); updateProfile(); }; reader.readAsDataURL(file); });
+  if (window.SasthoMedicineTracker) {
+    window.SasthoMedicineTracker.init({
+      container: document.getElementById("medicineTrackerRoot"),
+      prescriptions: prescriptions.map(item => ({ title: item.title, date: item.date, facility: item.facility, body: item.body }))
+    });
+  }
   updateProfile(); renderRecords("reports"); renderProviderSearch();
 }());
