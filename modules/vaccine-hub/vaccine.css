@@ -88,12 +88,31 @@ button {
   box-shadow: 0 4px 12px rgba(20, 184, 166, 0.22);
 }
 
-.theme-toggle-btn:active { transform: scale(0.94); }
-.theme-toggle-btn svg { width: 17px; height: 17px; }
-.theme-toggle-btn .icon-sun { display: none; }
-.theme-toggle-btn .icon-moon { display: block; }
-[data-theme="dark"] .theme-toggle-btn .icon-sun { display: block; }
-[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
+.theme-toggle-btn:active {
+  transform: scale(0.94);
+}
+
+.theme-toggle-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.theme-toggle-btn .icon-sun {
+  display: none;
+}
+
+.theme-toggle-btn .icon-moon {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle-btn .icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle-btn .icon-moon {
+  display: none;
+}
+
 [data-theme="dark"] .theme-toggle-btn {
   background: var(--eh-glass-bg);
   backdrop-filter: var(--eh-glass-blur);
@@ -189,8 +208,15 @@ button {
 }
 
 @keyframes tabFadeSlide {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .vh-hero {
@@ -672,6 +698,7 @@ button {
 /* ==========================================================================
    Dark Mode Overrides (Vaccine Hub)
    ========================================================================== */
+
 [data-theme="dark"] .vh-language {
   border-color: var(--eh-border);
   background: var(--eh-surface-subtle);
@@ -775,4 +802,232 @@ button {
   background: var(--eh-surface);
   border-top-color: var(--eh-border);
   color: var(--eh-muted);
+}
+
+
+/* Added Vaccine Hub features - preserves the existing visual system */
+
+.vh-schedule-setup {
+  margin: 18px 0 22px;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 12px 22px;
+  align-items: center;
+}
+
+.vh-schedule-setup h2 {
+  margin: 0 0 7px;
+  font-size: 18px;
+}
+
+.vh-schedule-setup p {
+  margin: 0;
+  color: var(--vh-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.vh-setup-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 9px;
+}
+
+.vh-setup-controls label {
+  width: 100%;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.vh-setup-controls input {
+  min-width: 155px;
+  flex: 1;
+  padding: 11px;
+  border: 1px solid var(--vh-border);
+  border-radius: 8px;
+  background: var(--vh-white);
+  color: var(--vh-text);
+}
+
+.vh-muted-small {
+  grid-column: 1 / -1;
+  font-size: 11px !important;
+}
+
+.vh-dose-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.vh-dose-card {
+  display: grid;
+  grid-template-columns: minmax(130px,1fr) minmax(110px,.8fr) minmax(110px,.8fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--vh-border);
+  border-radius: 10px;
+  background: var(--vh-white);
+}
+
+.vh-dose-card strong {
+  display: block;
+  font-size: 13px;
+}
+
+.vh-dose-card small {
+  color: var(--vh-muted);
+  font-size: 11px;
+}
+
+.vh-dose-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.vh-dose-actions button {
+  border: 1px solid var(--vh-border);
+  border-radius: 7px;
+  padding: 7px 9px;
+  background: var(--vh-white);
+  color: var(--vh-primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.vh-dose-actions .vh-delete {
+  color: #c34b4b;
+  border: 0;
+}
+
+.vh-status.due-soon {
+  background: #fff0cf;
+  color: #8b5b00;
+}
+
+.vh-status.overdue {
+  background: #fde6e6;
+  color: #a62f2f;
+}
+
+.vh-record-groups {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+}
+
+.vh-record-card {
+  padding: 18px;
+  border: 1px solid var(--vh-border);
+  border-radius: 14px;
+  background: var(--vh-white);
+  box-shadow: var(--vh-shadow);
+  min-width: 0;
+}
+
+.vh-record-card h3 {
+  margin: 0 0 12px;
+  color: var(--vh-primary);
+}
+
+.vh-record-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--vh-border);
+  font-size: 12px;
+}
+
+.vh-record-item span:last-child {
+  color: var(--vh-muted);
+  text-align: right;
+}
+
+.vh-detail-block {
+  margin-top: 16px;
+  padding: 15px;
+  border: 1px solid var(--vh-border);
+  border-radius: 11px;
+  background: var(--vh-white);
+}
+
+.vh-detail-block h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.vh-detail-block p,
+.vh-detail-block li {
+  color: var(--vh-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.vh-detail-block ul {
+  margin: 7px 0 0;
+  padding-left: 20px;
+}
+
+.vh-reminder-banner {
+  margin: 14px 0;
+  padding: 13px 16px;
+  border: 1px solid #f1dca9;
+  border-radius: 10px;
+  background: var(--vh-warning);
+  color: #775b18;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+[data-theme="dark"] .vh-dose-card,
+[data-theme="dark"] .vh-record-card,
+[data-theme="dark"] .vh-setup-controls input,
+[data-theme="dark"] .vh-dose-actions button,
+[data-theme="dark"] .vh-detail-block {
+  background: var(--eh-surface-subtle);
+  color: var(--eh-ink);
+  border-color: var(--eh-border);
+}
+
+[data-theme="dark"] .vh-record-item {
+  border-color: var(--eh-border);
+}
+
+[data-theme="dark"] .vh-status.due-soon {
+  background: rgba(245,158,11,.16);
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .vh-status.overdue {
+  background: rgba(239,68,68,.16);
+  color: #fca5a5;
+}
+
+@media (max-width: 760px) {
+  .vh-schedule-setup {
+    grid-template-columns: 1fr;
+  }
+
+  .vh-dose-card {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .vh-dose-actions {
+    grid-column: 1 / -1;
+  }
+
+  .vh-record-groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .vh-schedule-setup,
+  .vh-dose-actions {
+    display: none !important;
+  }
 }
